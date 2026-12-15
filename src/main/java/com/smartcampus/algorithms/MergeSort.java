@@ -3,40 +3,51 @@ package com.smartcampus.algorithms;
 import com.smartcampus.structures.DynamicArray;
 import java.util.Comparator;
 
-/**
- * Merge sort for {@link DynamicArray}.
- *
- * <p><b>Why merge sort rather than quick sort:</b></p>
- * <ul>
- *   <li><b>Stable:</b> equal elements keep their order, so a user can sort by capacity and then
- *       by availability and still see capacity order inside ties.</li>
- *   <li><b>Guaranteed O(n log n):</b> quick sort can degrade to O(n^2) on already-sorted
- *       resource lists, which are common here.</li>
- *   <li>Trade-off: needs O(n) extra space for the temporary array.</li>
- * </ul>
- *
- * <p><b>Target complexity:</b> time O(n log n) in best, average and worst cases; space O(n).</p>
- *
- * <p><b>Owner:</b> Member 4.</p>
- */
 public class MergeSort {
 
-    private MergeSort() { }
+    private MergeSort() {
+    }
 
-    /** Sorts the array in place using the comparator. */
+    //Sorts the array using the comparator object //
     public static <T> void sort(DynamicArray<T> data, Comparator<? super T> comparator) {
-        throw new UnsupportedOperationException("TODO");
+        mergeSort(data, comparator, 0, data.size() - 1); //Calls the mergeSort method that is defined after this method
     }
 
-    /** Recursively sorts data[low..high]. */
-    private static <T> void mergeSort(DynamicArray<T> data, DynamicArray<T> temp,
-                                      Comparator<? super T> comparator, int low, int high) {
-        throw new UnsupportedOperationException("TODO");
+// first splits the part in half then sorts both halves alone and then merges them // 
+    private static <T> void mergeSort(DynamicArray<T> data,
+            Comparator<? super T> comparator, int left, int right) {
+        if (left >= right) {
+            return;
+        }
+        int mid = (left + right) / 2;
+        mergeSort(data, comparator, left, mid);   //Calls the mergeSort method forleft side so recursive call    
+        mergeSort(data, comparator, mid + 1, right);   //Calls the mergeSort method for right side so recursive call
+        merge(data, comparator, left, mid, right);     //Calls the merge method 
     }
 
-    /** Merges the two sorted halves data[low..mid] and data[mid+1..high]. */
-    private static <T> void merge(DynamicArray<T> data, DynamicArray<T> temp,
-                                  Comparator<? super T> comparator, int low, int mid, int high) {
-        throw new UnsupportedOperationException("TODO");
+// Takes two halves that are already sorted and combines them into one sorted part //
+    private static <T> void merge(DynamicArray<T> data,
+            Comparator<? super T> comparator, int left, int mid, int right) {
+        DynamicArray<T> temp = new DynamicArray<>();
+        int i = left, j = mid + 1;
+
+        // compares the front item of each half and adds the smaller one to the temporary array//
+        while (i <= mid && j <= right) {
+            if (comparator.compare(data.get(i), data.get(j)) <= 0) {
+                temp.add(data.get(i++));
+            } else {
+                temp.add(data.get(j++));
+            }
+        }
+
+        while (i <= mid) {
+            temp.add(data.get(i++));
+        }
+        while (j <= right) {
+            temp.add(data.get(j++));
+        }
+        for (int t = 0; t < temp.size(); t++) {
+            data.set(left + t, temp.get(t)); // copies the merged result that was done in the temporary  array back into the main data array
+        }
     }
 }
