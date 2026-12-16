@@ -17,26 +17,45 @@ public class LinkedStack<T> {
     private static class Node<T> {
         T value;
         Node<T> next;
+        Node(T value, Node<T> next) {
+            this.value = value;
+            this.next = next;
+        }
     }
 
     private Node<T> top;
     private int size;
 
     public LinkedStack() {
-        // TODO: initialise empty stack
+        // initialise empty stack
+        top = null;
+        size = 0;
     }
 
-    public void push(T value) { throw new UnsupportedOperationException("TODO"); }
+    public void push(T value) { 
+        top = new Node<>(value, top);
+        size++; }
 
-    /** Removes and returns the top item; throws IllegalStateException if empty. */
-    public T pop() { throw new UnsupportedOperationException("TODO"); }
+    /** Removes and returns the top item;otherwise it should throw IllegalStateException if its empty. */
+    public T pop() {  if (isEmpty()) {
+            throw new IllegalStateException("Cannot pop from an empty stack");
+        }
+        T value = top.value;
+        top = top.next;
+        size--;
+        return value; }
 
-    /** Returns the top item without removing it; throws IllegalStateException if empty. */
-    public T peek() { throw new UnsupportedOperationException("TODO"); }
+    /** Returns the top item without removing it; otherwise it should throw IllegalStateException if its empty. */
+    public T peek() {  if (isEmpty()) {
+            throw new IllegalStateException("Cannot peek at an empty stack");
+        }
+        return top.value;}
 
-    public boolean isEmpty() { throw new UnsupportedOperationException("TODO"); }
+    public boolean isEmpty() { return top == null; }
 
-    public int size() { throw new UnsupportedOperationException("TODO"); }
+    public int size() { return size; }
 
-    public void clear() { throw new UnsupportedOperationException("TODO"); }
+    public void clear() {  
+        top = null;
+        size = 0; }
 }
