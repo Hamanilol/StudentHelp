@@ -17,6 +17,19 @@ public class Building {
 
     public Building(String id, String name, String description) {
         // TODO: assign fields
+        if (id == null || id.isEmpty()) {
+            throw new IllegalArgumentException("Building id must not be empty");
+        }
+        if (name == null || name.isEmpty()) {
+            throw new IllegalArgumentException("Building name must not be empty");
+        }
+        this.id = id;
+        this.name = name;
+        if (description == null) {
+            this.description = "";
+        } else {
+            this.description = description;
+        }
     }
 
     public String getId() { throw new UnsupportedOperationException("TODO"); }
