@@ -22,6 +22,13 @@ public class Course {
 
     public DynamicArray<TimeSlot> getMeetingTimes() { return meetingTimes; }
 
-    /** @return true if any meeting of this course overlaps any meeting of {@code other}. */
-    public boolean clashesWith(Course other) { throw new UnsupportedOperationException("TODO"); }
+    //Returns true if this course has a class at the same time as the other course. //
+    public boolean clashesWith(Course other) {     for (int i = 0; i < meetingTimes.size(); i++) {
+        for (int j = 0; j < other.getMeetingTimes().size(); j++) {
+            if (meetingTimes.get(i).overlaps(other.getMeetingTimes().get(j))) {
+                return true;
+            }
+        }
+    }
+    return false; }
 }
