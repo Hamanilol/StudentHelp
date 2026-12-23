@@ -1,22 +1,15 @@
 package com.smartcampus.service;
 
+import com.smartcampus.algorithms.DepthFirstSearch;
 import com.smartcampus.model.Course;
 import com.smartcampus.structures.DynamicArray;
 import com.smartcampus.structures.Graph;
 import com.smartcampus.structures.HashTable;
 
 /**
- * Feature 4 - Course Scheduler.
  *
- * <p><b>How it works:</b> every course is a vertex of a conflict {@link Graph}; an edge joins two
- * courses whose meeting times overlap. To check a student's timetable, the chosen course codes are
- * passed to {@code DepthFirstSearch.connectedComponents}; each component with more than one course
- * is a group of clashing courses.</p>
- *
- * <p><b>Why a graph:</b> clashes are a pairwise relationship, and a graph builds the relationship
- * once and answers questions for many students quickly.</p>
- *
- * <p><b>Owner:</b> Member 4.</p>
+ * <p>
+ * <b>Owner:Yassine</b> Member 4.</p>
  */
 public class CourseSchedulerService {
 
@@ -24,23 +17,59 @@ public class CourseSchedulerService {
     private Graph<String> conflictGraph;
 
     public CourseSchedulerService() {
-        // TODO: initialise structures
+        courses = new HashTable<>();
+        conflictGraph = new Graph<>();
     }
 
-    /** Adds a course and its vertex; edges are added by {@link #buildConflictGraph()}. */
-    public void addCourse(Course course) { throw new UnsupportedOperationException("TODO"); }
+    // Adds a course to the table and to the conflict graph also //
+    public void addCourse(Course course) {
+        courses.put(course.getCode(), course);
+        conflictGraph.addVertex(course.getCode());
+    }
 
-    /** Compares all course pairs (O(n^2)) and adds an edge for each clash. */
-    public void buildConflictGraph() { throw new UnsupportedOperationException("TODO"); }
+    // Checks every pair of courses and links the ones that clash inside the graph //
+    public void buildConflictGraph() {
+        DynamicArray<Course> all = courses.values();
+        for (int i = 0; i < all.size(); i++) {
+            for (int j = i + 1; j < all.size(); j++) {
+                Course a = all.get(i);
+                Course b = all.get(j);
+                if (a.clashesWith(b) && !conflictGraph.hasEdge(a.getCode(), b.getCode())) {
+                    conflictGraph.addEdge(a.getCode(), b.getCode(), 1, true);
+                }
+            }
+        }
+    }
 
+    //checks if two courses clash and returns true if they do//
     public boolean hasConflict(String courseCodeA, String courseCodeB) {
-        throw new UnsupportedOperationException("TODO");
+        if (!courses.containsKey(courseCodeA) || !courses.containsKey(courseCodeB)) {
+            return false;
+        }
+        return conflictGraph.hasEdge(courseCodeA, courseCodeB);
     }
 
-    /** @return groups of mutually clashing courses within the student's selection. */
-    public DynamicArray<DynamicArray<String>> findConflictGroups(DynamicArray<String> selectedCourseCodes) {
+    // Finds which of the student s chosen courses clash andthen returns them in groups. //
+public DynamicArray<DynamicArray<String>> findConflictGroups(DynamicArray<String> selectedCourseCodes) {
+    // Makes sure the course is an actually added course 
+    DynamicArray<String> valid = new DynamicArray<>();
+    for (int i = 0; i < selectedCourseCodes.size(); i++) {
+        if (courses.containsKey(selectedCourseCodes.get(i))) {
+            valid.add(selectedCourseCodes.get(i));
+        }
+    }
+    DynamicArray<DynamicArray<String>> all = DepthFirstSearch.connectedComponents(conflictGraph, valid);
+    // Only keep groups with 2 or more courses because if there is 1 course that means there is no possible  clash //
+    DynamicArray<DynamicArray<String>> groups = new DynamicArray<>();
+    for (int i = 0; i < all.size(); i++) {
+        if (all.get(i).size() > 1) {
+            groups.add(all.get(i));
+        }
+    }
+    return groups;
+}
+
+    public void loadSampleCourses() {
         throw new UnsupportedOperationException("TODO");
     }
-
-    public void loadSampleCourses() { throw new UnsupportedOperationException("TODO"); }
 }
