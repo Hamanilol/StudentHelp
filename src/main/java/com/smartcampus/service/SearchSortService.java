@@ -65,7 +65,7 @@ public class SearchSortService {
 // finds a resource with exactly the entered amount of seats //
     public Resource findByExactCapacity(int capacity) {
         DynamicArray<Resource> sorted = sortBy(SortCriterion.CAPACITY);
-        if (sorted.isEmpty()) {
+        if (sorted.isEmpty()|| capacity <= 0) {
             return null;
         }
 
