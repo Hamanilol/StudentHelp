@@ -15,14 +15,24 @@ public class Booking {
     private BookingStatus status;
 
     public Booking(String bookingId, BookingRequest request) {
-        // TODO: assign fields
+        this.bookingId = bookingId;
+        this.request = request;
+        this.status = BookingStatus.CONFIRMED;
     }
 
-    public String getBookingId() { throw new UnsupportedOperationException("TODO"); }
+    public String getBookingId() {
+        return bookingId;
+    }
 
-    public BookingRequest getRequest() { throw new UnsupportedOperationException("TODO"); }
+    public BookingRequest getRequest() {
+        return request;
+    }
 
-    public BookingStatus getStatus() { throw new UnsupportedOperationException("TODO"); }
+    public BookingStatus getStatus() {
+        return status;
+    }
 
-    public void setStatus(BookingStatus status) { throw new UnsupportedOperationException("TODO"); }
+    public void setStatus(BookingStatus status) {
+        this.status = status;
+    }
 }

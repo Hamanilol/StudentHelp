@@ -13,6 +13,8 @@ package com.smartcampus.model;
  *
  * <p><b>Owner:</b> Member 3.</p>
  */
+import java.util.Objects;
+
 public class BookingRequest implements Comparable<BookingRequest> {
 
     private String requestId;
@@ -25,27 +27,57 @@ public class BookingRequest implements Comparable<BookingRequest> {
 
     public BookingRequest(String requestId, String studentId, String resourceId,
                           TimeSlot timeSlot, int priorityLevel) {
-        // TODO: assign fields
+        this.requestId = requestId;
+        this.studentId = studentId;
+        this.resourceId = resourceId;
+        this.timeSlot = timeSlot;
+        this.priorityLevel = priorityLevel;
+        this.sequenceNumber = 0L;
+        this.status = BookingStatus.PENDING;
     }
 
-    public String getRequestId() { throw new UnsupportedOperationException("TODO"); }
+    public String getRequestId() {
+        return requestId;
+    }
 
-    public String getStudentId() { throw new UnsupportedOperationException("TODO"); }
+    public String getStudentId() {
+        return studentId;
+    }
 
-    public String getResourceId() { throw new UnsupportedOperationException("TODO"); }
+    public String getResourceId() {
+        return resourceId;
+    }
 
-    public TimeSlot getTimeSlot() { throw new UnsupportedOperationException("TODO"); }
+    public TimeSlot getTimeSlot() {
+        return timeSlot;
+    }
 
-    public int getPriorityLevel() { throw new UnsupportedOperationException("TODO"); }
+    public int getPriorityLevel() {
+        return priorityLevel;
+    }
 
-    public long getSequenceNumber() { throw new UnsupportedOperationException("TODO"); }
+    public long getSequenceNumber() {
+        return sequenceNumber;
+    }
 
-    public void setSequenceNumber(long sequenceNumber) { throw new UnsupportedOperationException("TODO"); }
+    public void setSequenceNumber(long sequenceNumber) {
+        this.sequenceNumber = sequenceNumber;
+    }
 
-    public BookingStatus getStatus() { throw new UnsupportedOperationException("TODO"); }
+    public BookingStatus getStatus() {
+        return status;
+    }
 
-    public void setStatus(BookingStatus status) { throw new UnsupportedOperationException("TODO"); }
+    public void setStatus(BookingStatus status) {
+        this.status = status;
+    }
 
     @Override
-    public int compareTo(BookingRequest other) { throw new UnsupportedOperationException("TODO"); }
+    public int compareTo(BookingRequest other) {
+        Objects.requireNonNull(other, "other must not be null");
+        if (this.priorityLevel != other.priorityLevel) {
+            return Integer.compare(other.priorityLevel, this.priorityLevel);
+        }
+        return Long.compare(this.sequenceNumber, other.sequenceNumber);
+    }
 }
