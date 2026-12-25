@@ -17,15 +17,45 @@ public class Route {
 
     public Route(DynamicArray<String> buildingIds, double totalDistance) {
         // TODO: assign fields
+         if (buildingIds == null) {
+            throw new IllegalArgumentException("Building ids must not be null");
+        }
+        if (totalDistance < 0) {
+            throw new IllegalArgumentException("Distance must not be negative");
+        }
+        this.buildingIds = buildingIds;
+        this.totalDistance = totalDistance;
+        
     }
 
-    public DynamicArray<String> getBuildingIds() { throw new UnsupportedOperationException("TODO"); }
+    public DynamicArray<String> getBuildingIds() { 
+    return buildingIds;
+    }
 
-    public double getTotalDistance() { throw new UnsupportedOperationException("TODO"); }
+    public double getTotalDistance() { 
+        return totalDistance;
+    }
 
     /** @return true when no path exists between the requested buildings. */
-    public boolean isEmpty() { throw new UnsupportedOperationException("TODO"); }
+    public boolean isEmpty() { 
+        return buildingIds.isEmpty();
+    }
 
     @Override
-    public String toString() { throw new UnsupportedOperationException("TODO"); }
+    public String toString() {
+        if (isEmpty()) {
+            return "No route found";
+        }
+        StringBuilder text = new StringBuilder();
+       for (int i = 0; i < buildingIds.size(); i++) {
+        String id = buildingIds.get(i);
+        if (text.length() > 0) {
+            text.append(" -> ");
+        }
+        text.append(id);
+}
+        text.append(" (").append(String.format("%.1f", totalDistance)).append(" m)");
+        return text.toString();
+    }
+
 }

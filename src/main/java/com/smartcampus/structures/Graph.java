@@ -27,11 +27,17 @@ public class Graph<V> {
 
         public Edge(V target, double weight) {
             // TODO: assign fields
+            this.target = target;
+            this.weight = weight;
         }
 
-        public V getTarget() { throw new UnsupportedOperationException("TODO"); }
+        public V getTarget() {  
+            return target;
+        }
 
-        public double getWeight() { throw new UnsupportedOperationException("TODO"); }
+        public double getWeight() { 
+            return weight;
+        }
     }
 
     private HashTable<V, Integer> vertexIndex;
@@ -40,11 +46,24 @@ public class Graph<V> {
     private int edgeCount;
 
     public Graph() {
-        // TODO: initialise internal structures
+        vertexIndex = new HashTable<>();
+        vertices = new DynamicArray<>();
+        adjacency = new DynamicArray<>();
+        edgeCount = 0;
     }
 
     /** Adds a vertex; does nothing if it already exists. */
-    public void addVertex(V vertex) { throw new UnsupportedOperationException("TODO"); }
+    public void addVertex(V vertex) {
+        if (vertex == null) {
+            throw new IllegalArgumentException("Vertex must not be null");
+        }
+        if (vertexIndex.containsKey(vertex)) {
+            return;
+        }
+        vertexIndex.put(vertex, vertices.size());
+        vertices.add(vertex);
+        adjacency.add(new SinglyLinkedList<>());
+    }
 
     /**
      * Adds an edge. When {@code bidirectional} is true the reverse edge is added too
@@ -52,20 +71,56 @@ public class Graph<V> {
      * weight must not be negative (Dijkstra requires this).
      */
     public void addEdge(V from, V to, double weight, boolean bidirectional) {
-        throw new UnsupportedOperationException("TODO");
+        if (!hasVertex(from) || !hasVertex(to)) {
+            throw new IllegalArgumentException("Both vertices must exist before adding an edge");
+        }
+        if (weight < 0 || Double.isNaN(weight)) {
+            throw new IllegalArgumentException("Weight must not be negative: " + weight);
+        }
+        addDirectedEdge(from, to, weight);
+        if (bidirectional && !from.equals(to)) {
+            addDirectedEdge(to, from, weight);
+        }
     }
 
-    public boolean hasVertex(V vertex) { throw new UnsupportedOperationException("TODO"); }
+    public boolean hasVertex(V vertex) {  
+        return vertex != null && vertexIndex.containsKey(vertex);
+    }
 
     /** @return the outgoing edges of {@code vertex}; throws IllegalArgumentException if unknown. */
-    public SinglyLinkedList<Edge<V>> getNeighbours(V vertex) { throw new UnsupportedOperationException("TODO"); }
+    public SinglyLinkedList<Edge<V>> getNeighbours(V vertex) { if (!hasVertex(vertex)) {
+            throw new IllegalArgumentException("Unknown vertex: " + vertex);
+        }
+        return adjacency.get(vertexIndex.get(vertex)); }
 
     /** @return true if a direct edge from {@code from} to {@code to} exists. */
-    public boolean hasEdge(V from, V to) { throw new UnsupportedOperationException("TODO"); }
+    public boolean hasEdge(V from, V to) { if (!hasVertex(from)) {
+            return false;
+        }
+        for (Edge<V> edge : getNeighbours(from)) {
+            if (edge.getTarget().equals(to)) {
+                return true;
+            }
+        }
+        return false; }
 
-    public DynamicArray<V> getVertices() { throw new UnsupportedOperationException("TODO"); }
+    public DynamicArray<V> getVertices() { 
+        return vertices;
+    }
 
-    public int vertexCount() { throw new UnsupportedOperationException("TODO"); }
+    public int vertexCount() { 
+        return vertices.size();
+    }
 
-    public int edgeCount() { throw new UnsupportedOperationException("TODO"); }
+    public int edgeCount() { 
+        return edgeCount;
+    }
+     /** Adds one directed edge unless it already exists. */
+    private void addDirectedEdge(V from, V to, double weight) {
+        if (hasEdge(from, to)) {
+            return;
+        }
+        getNeighbours(from).addLast(new Edge<>(to, weight));
+        edgeCount++;
+    }
 }
