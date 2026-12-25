@@ -3,27 +3,32 @@ package com.smartcampus.model;
 import com.smartcampus.structures.DynamicArray;
 
 /**
- * A course (section) with its weekly meeting times. Each course is one <b>vertex</b> of the
- * timetable conflict graph.
- *
- * <p><b>Owner:</b> Member 4.</p>
+ * <p><b>Owner:Yassine</b> Member 4.</p>
  */
 public class Course {
 
-    private String code;                         // e.g. "IT7011-S1"
+    private String code;                         
     private String title;
-    private DynamicArray<TimeSlot> meetingTimes; // a course may meet several times a week
+    private DynamicArray<TimeSlot> meetingTimes; // inside a dynamic array because a course can have more than one class during the week
 
-    public Course(String code, String title, DynamicArray<TimeSlot> meetingTimes) {
-        // TODO: assign fields
+  public Course(String code, String title, DynamicArray<TimeSlot> meetingTimes) {
+    this.code = code;
+    this.title = title;
+    this.meetingTimes = meetingTimes;
+}
+    public String getCode() { return code; }
+
+    public String getTitle() { return title; }
+
+    public DynamicArray<TimeSlot> getMeetingTimes() { return meetingTimes; }
+
+    //Returns true if this course has a class at the same time as the other course. //
+    public boolean clashesWith(Course other) {     for (int i = 0; i < meetingTimes.size(); i++) {
+        for (int j = 0; j < other.getMeetingTimes().size(); j++) {
+            if (meetingTimes.get(i).overlaps(other.getMeetingTimes().get(j))) {
+                return true;
+            }
+        }
     }
-
-    public String getCode() { throw new UnsupportedOperationException("TODO"); }
-
-    public String getTitle() { throw new UnsupportedOperationException("TODO"); }
-
-    public DynamicArray<TimeSlot> getMeetingTimes() { throw new UnsupportedOperationException("TODO"); }
-
-    /** @return true if any meeting of this course overlaps any meeting of {@code other}. */
-    public boolean clashesWith(Course other) { throw new UnsupportedOperationException("TODO"); }
+    return false; }
 }

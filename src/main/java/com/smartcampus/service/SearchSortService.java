@@ -1,37 +1,83 @@
 package com.smartcampus.service;
 
+import com.smartcampus.algorithms.MergeSort;
+import com.smartcampus.algorithms.ResourceComparators;
+import com.smartcampus.algorithms.SearchAlgorithms;
 import com.smartcampus.model.Resource;
 import com.smartcampus.structures.DynamicArray;
 
 /**
- * Feature 5 - Search and Sort.
  *
- * <p><b>How it works:</b> takes a snapshot of all resources from {@link ResourceService} and
- * applies the generic algorithms: linear search for flexible filters, merge sort for ordering, and
- * binary search for exact lookups on an array that has just been sorted by that key.</p>
- *
- * <p><b>Design decision:</b> sorting works on a <i>copy</i> so the hash table and BST are never
- * reordered or corrupted.</p>
- *
- * <p><b>Owner:</b> Member 4.</p>
+ * <p>
+ * <b>Owner:Yassine</b> Member 4.</p>
  */
 public class SearchSortService {
 
     private ResourceService resourceService;
 
     public SearchSortService(ResourceService resourceService) {
-        // TODO: assign service
+        this.resourceService = resourceService;
     }
 
-    /** Linear search: resources whose name contains the text (case-insensitive). */
-    public DynamicArray<Resource> searchByName(String text) { throw new UnsupportedOperationException("TODO"); }
+    // searches resources by name //
+    public DynamicArray<Resource> searchByName(String text) {
+        DynamicArray<Resource> all = resourceService.getAllResources();
+        DynamicArray<Resource> matches = new DynamicArray<>();
+        for (int i = 0; i < all.size(); i++) {
+            if (all.get(i).getName().toLowerCase().contains(text.toLowerCase())) {
+                matches.add(all.get(i));
+            }
+        }
+        return matches;
+    }
 
-    /** Linear search: resources with at least {@code minCapacity} seats. */
-    public DynamicArray<Resource> filterByMinCapacity(int minCapacity) { throw new UnsupportedOperationException("TODO"); }
+// finds resources with enough seats to at least fit the number of people given //
+    public DynamicArray<Resource> filterByMinCapacity(int minCapacity) {
+        DynamicArray<Resource> all = resourceService.getAllResources();
+        DynamicArray<Resource> matches = new DynamicArray<>();
+        for (int i = 0; i < all.size(); i++) {
+            if (all.get(i).getCapacity() >= minCapacity) {
+                matches.add(all.get(i));
+            }
+        }
+        return matches;
+    }
 
-    /** Sorts a copy of all resources with merge sort. */
-    public DynamicArray<Resource> sortBy(SortCriterion criterion) { throw new UnsupportedOperationException("TODO"); }
+    //  sorts by the chosen option, either capacity or popularity or availabilty //
+    public DynamicArray<Resource> sortBy(SortCriterion criterion) {
+        // copies the array first so the original list keeps its order
+        DynamicArray<Resource> all = resourceService.getAllResources();
+        DynamicArray<Resource> copy = new DynamicArray<>();
+        for (int i = 0; i < all.size(); i++) {
+            copy.add(all.get(i));
+        }
 
-    /** Sorts by capacity, then binary-searches for a resource with exactly this capacity. */
-    public Resource findByExactCapacity(int capacity) { throw new UnsupportedOperationException("TODO"); }
+        if (criterion == SortCriterion.CAPACITY) {
+            MergeSort.sort(copy, ResourceComparators.byCapacity());
+        } else if (criterion == SortCriterion.AVAILABILITY) {
+            MergeSort.sort(copy, ResourceComparators.byAvailability());
+        } else {
+            MergeSort.sort(copy, ResourceComparators.byPopularity());
+        }
+        return copy;
+    }
+
+// finds a resource with exactly the entered amount of seats //
+    public Resource findByExactCapacity(int capacity) {
+        DynamicArray<Resource> sorted = sortBy(SortCriterion.CAPACITY);
+        if (sorted.isEmpty()|| capacity <= 0) {
+            return null;
+        }
+
+        // binary search compares resources, so make one with the wanted capacity
+        Resource first = sorted.get(0);
+        Resource key = new Resource(first.getId(), first.getName(), first.getType(),
+                first.getCategory(), first.getBuildingId(), capacity);
+
+        int index = SearchAlgorithms.binarySearch(sorted, key, ResourceComparators.byCapacity());
+        if (index == -1) {
+            return null;
+        }
+        return sorted.get(index);
+    }
 }
