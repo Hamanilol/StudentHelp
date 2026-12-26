@@ -1,19 +1,9 @@
 package com.smartcampus.model;
-
-/**
- * A student's request to reserve a resource for a time slot.
- *
- * <p>Implements {@link Comparable} so the booking heap can order requests. Ordering rule
- * (to be implemented): higher {@code priorityLevel} first; on a tie, the lower
- * {@code sequenceNumber} (earlier arrival) first.</p>
- *
- * <p><b>Why a sequence number and not a timestamp:</b> two requests can share the same
- * millisecond; a strictly increasing counter guarantees a fair, deterministic tie-break
- * and makes tests repeatable.</p>
- *
+import java.util.Objects;
+/*
  * <p><b>Owner:</b> Member 3.</p>
  */
-import java.util.Objects;
+
 
 public class BookingRequest implements Comparable<BookingRequest> {
 

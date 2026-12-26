@@ -1,15 +1,6 @@
 package com.smartcampus.structures;
 
-/**
- * A FIFO queue built on linked nodes with head and tail pointers.
- *
- * <p><b>Why:</b> student booking requests arrive over time and must be processed in arrival
- * order. A linked queue gives O(1) enqueue and dequeue (an array-based queue would need a
- * circular buffer or O(n) shifting). Like {@link LinkedStack}, it owns its node class so it has
- * no dependency on other members' code.</p>
- *
- * <p><b>Target complexity:</b> enqueue, dequeue, peek O(1); space O(n).</p>
- *
+/*
  * <p><b>Owner:</b> Member 3.</p>
  */
 import java.util.Objects;
