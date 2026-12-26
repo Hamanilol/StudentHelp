@@ -1,42 +1,51 @@
 package com.smartcampus.algorithms;
 
-import org.junit.jupiter.api.Disabled;
+import com.smartcampus.structures.DynamicArray;
+import java.util.Comparator;
 import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
 
-/**
- * Test skeleton for the component named by this class. Remove {@code @Disabled} from each test
- * as it is implemented. Record the pass/fail outcome in the "Test Cases and Results" section of
- * the report.
- */
 class SearchAlgorithmsTest {
 
+    // makes an array holding the given numbers
+    private DynamicArray<Integer> numbers(int... values) {
+        DynamicArray<Integer> list = new DynamicArray<>();
+        for (int value : values) {
+            list.add(value);
+        }
+        return list;
+    }
+
     @Test
-    @Disabled("TODO: implement")
     void linearSearchReturnsAllMatches() {
-        // TODO: arrange / act / assert
+        DynamicArray<Integer> matches = SearchAlgorithms.linearSearch(numbers(5, 1, 8, 2, 9), x -> x > 4);
+        assertEquals(3, matches.size());
+        assertEquals(5, matches.get(0));
+        assertEquals(8, matches.get(1));
+        assertEquals(9, matches.get(2));
     }
 
     @Test
-    @Disabled("TODO: implement")
     void linearSearchWithNoMatchReturnsEmpty() {
-        // TODO: arrange / act / assert
+        DynamicArray<Integer> matches = SearchAlgorithms.linearSearch(numbers(1, 2, 3), x -> x > 10);
+        assertTrue(matches.isEmpty());
     }
 
     @Test
-    @Disabled("TODO: implement")
     void binarySearchFindsExistingKey() {
-        // TODO: arrange / act / assert
+        int index = SearchAlgorithms.binarySearch(numbers(10, 20, 30, 40, 50), 40, Comparator.naturalOrder());
+        assertEquals(3, index);
     }
 
     @Test
-    @Disabled("TODO: implement")
     void binarySearchReturnsMinusOneWhenMissing() {
-        // TODO: arrange / act / assert
+        int index = SearchAlgorithms.binarySearch(numbers(10, 20, 30), 25, Comparator.naturalOrder());
+        assertEquals(-1, index);
     }
 
     @Test
-    @Disabled("TODO: implement")
     void binarySearchOnEmptyArray() {
-        // TODO: arrange / act / assert
+        int index = SearchAlgorithms.binarySearch(numbers(), 5, Comparator.naturalOrder());
+        assertEquals(-1, index);
     }
 }
