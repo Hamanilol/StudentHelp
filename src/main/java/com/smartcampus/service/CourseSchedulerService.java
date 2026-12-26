@@ -42,6 +42,11 @@ public class CourseSchedulerService {
         }
     }
 
+    // returns all the courses, used by the menu //
+    public DynamicArray<Course> getAllCourses() {
+        return courses.values();
+    }
+
     //checks if two courses clash and returns true if they do//
     public boolean hasConflict(String courseCodeA, String courseCodeB) {
         if (!courses.containsKey(courseCodeA) || !courses.containsKey(courseCodeB)) {
