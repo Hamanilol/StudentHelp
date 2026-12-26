@@ -11,6 +11,7 @@ import com.smartcampus.model.BookingRequest;
 import com.smartcampus.model.TimeSlot;
 import com.smartcampus.service.BookingService;
 import com.smartcampus.structures.DynamicArray;
+import java.io.BufferedReader;
 
 import java.util.Objects;
 import java.util.Scanner;
@@ -22,7 +23,7 @@ public class BookingMenu {
     private final Scanner scanner;
     private int nextRequestNumber;
 
-    public BookingMenu(BookingService bookingService) {
+    public BookingMenu(BookingService bookingService, BufferedReader input) {
         this.bookingService = Objects.requireNonNull(bookingService, "bookingService must not be null");
         this.scanner = new Scanner(System.in);
         this.nextRequestNumber = 1;

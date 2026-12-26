@@ -9,6 +9,7 @@ import com.smartcampus.model.Resource;
 import com.smartcampus.service.SearchSortService;
 import com.smartcampus.service.SortCriterion;
 import com.smartcampus.structures.DynamicArray;
+import java.io.BufferedReader;
 
 import java.util.Objects;
 import java.util.Scanner;
@@ -19,7 +20,7 @@ public class SearchSortMenu {
     private final SearchSortService searchSortService;
     private final Scanner scanner;
 
-    public SearchSortMenu(SearchSortService searchSortService) {
+    public SearchSortMenu(SearchSortService searchSortService, BufferedReader input) {
         this.searchSortService = Objects.requireNonNull(searchSortService, "searchSortService must not be null");
         this.scanner = new Scanner(System.in);
     }
