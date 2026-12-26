@@ -16,7 +16,6 @@ public class Building {
     private String description;
 
     public Building(String id, String name, String description) {
-        // TODO: assign fields
         if (id == null || id.isEmpty()) {
             throw new IllegalArgumentException("Building id must not be empty");
         }
@@ -32,12 +31,20 @@ public class Building {
         }
     }
 
-    public String getId() { throw new UnsupportedOperationException("TODO"); }
+    public String getId() {
+        return id;
+    }
 
-    public String getName() { throw new UnsupportedOperationException("TODO"); }
+    public String getName() {
+        return name;
+    }
 
-    public String getDescription() { throw new UnsupportedOperationException("TODO"); }
+    public String getDescription() {
+        return description;
+    }
 
     @Override
-    public String toString() { throw new UnsupportedOperationException("TODO"); }
+    public String toString() {
+        return name + " (" + id + ")";
+    }
 }

@@ -1,6 +1,7 @@
 package com.smartcampus.model;
 
 import com.smartcampus.structures.DynamicArray;
+import java.util.Locale;
 
 /**
  * Result of a navigation query: the ordered list of building ids and the total distance.
@@ -54,7 +55,7 @@ public class Route {
         }
         text.append(id);
 }
-        text.append(" (").append(String.format("%.1f", totalDistance)).append(" m)");
+        text.append(" (").append(String.format(Locale.ROOT, "%.1f", totalDistance)).append(" m)");
         return text.toString();
     }
 
